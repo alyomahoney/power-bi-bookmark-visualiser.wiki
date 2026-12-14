@@ -33,4 +33,4 @@ A browser-only tool for auditing the bookmarks in a Power BI report saved in **P
 - **There is no CI.** Run lint, tests and build yourself before pushing.
 - **Some material is not in the repository.** Planning documents and the large sample report are git-ignored. See [Project History and Handover](Project-History-and-Handover).
 
-_This wiki describes `main` as of 14 December 2026. If the code and the wiki disagree, the code is right: please fix the wiki._
+_This wiki describes `main` at commit `25b2b4f` (14 December 2026). If the code and the wiki disagree, the code is right: please fix the wiki._

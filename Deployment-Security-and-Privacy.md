@@ -6,7 +6,8 @@ Static hosting on Vercel: https://power-bi-bookmark-visualiser.vercel.app
 
 - The Vercel project's **Root Directory is `app`**. `vercel.json` must stay in `app/`: when it sat at the repo root it was ignored, and refreshing `/audit` returned 404.
 - `vercel.json` rewrites all paths to `index.html` and sets the CSP header.
-- Deployment settings (branch, environment variables, domains) live in the Vercel dashboard, not in the repo. Ask the owner for access, and confirm which branch deploys before pushing.
+- **Pushing to `main` deploys to production** automatically. Vercel reports the result as a status check on the commit.
+- Deployment settings (environment variables, domains) live in the Vercel dashboard, not in the repo. Ask the owner for access.
 - There is no CI pipeline; nothing runs tests before a deploy unless Vercel is configured to.
 
 ### Public URL

@@ -38,7 +38,7 @@ These are git-ignored and exist only on the original author's machine. **Ask for
 ## Handover checklist
 
 - [ ] GitHub repository and wiki access
-- [ ] Vercel project access; confirm Root Directory, production branch and `VITE_PLAUSIBLE_DOMAIN`
+- [ ] Vercel project access; check Root Directory and `VITE_PLAUSIBLE_DOMAIN`
 - [ ] Plausible account access
 - [ ] Decide whether the app needs a custom domain
 - [ ] Copy of the sample report and planning documents
