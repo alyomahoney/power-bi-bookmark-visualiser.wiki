@@ -24,14 +24,13 @@ A browser-only tool for auditing the bookmarks in a Power BI report saved in **P
 | Type | Static single-page app, no backend |
 | Stack | React 19, TypeScript 6, Vite 8, Zustand 5, React Router 7, Tailwind 4, shadcn/ui, Motion 12 |
 | Parsing | In a Web Worker |
-| Tests | Vitest + React Testing Library: 712 tests in 40 files |
+| Tests | Vitest + React Testing Library: 721 tests in 42 files |
 | Hosting | Vercel |
 | All app code | `app/` (run every `npm` command from there) |
 
-## Three things to know before you start
+## Two things to know before you start
 
-- **Drag-and-drop upload does not work**, although the UI invites it. Click the upload zone and pick the folder instead. See [Known Issues](Known-Issues-and-Roadmap).
-- **`npm run lint` currently fails.** Tests and type check pass.
+- **There is no CI.** Run lint, tests and build yourself before pushing.
 - **Some material is not in the repository.** Planning documents and the large sample report are git-ignored. See [Project History and Handover](Project-History-and-Handover).
 
-_The facts in this wiki describe commit `bb697de` on `main`. If the code and the wiki disagree, the code is right: please fix the wiki._
+_This wiki describes `main` as of 14 December 2026. If the code and the wiki disagree, the code is right: please fix the wiki._

@@ -77,7 +77,7 @@ A flag that is **present and true switches that aspect off**. Absent means the b
 
 ### Captured state is wider than what is applied
 
-`explorationState` records the page state at save time **whether or not the bookmark applies it**. A data-only bookmark can still contain `display.mode: "hidden"` entries. Always check `options` before interpreting the state.
+`explorationState` records the page state at save time **whether or not the bookmark applies it**. A data-only bookmark can still contain `display.mode: "hidden"` entries. Always check `options` before interpreting the state (the canvas does this in `getHiddenByBookmark`).
 
 ### Where things live
 

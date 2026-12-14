@@ -21,6 +21,8 @@ Built with Claude Code using the [BMAD Method](https://bmad.dev): a product brie
 
 After Epic 10: scroll containment, moving `vercel.json` into `app/`, three-axis bookmark types, per-page visual filter, canvas geometry fixes, many more visual types, and a new icon set.
 
+14 December 2026: fixed folder drag-and-drop and canvas fading, cleared all lint errors, and moved public URLs to the Vercel domain.
+
 ## What is not in the repository
 
 These are git-ignored and exist only on the original author's machine. **Ask for them during handover.**
@@ -38,6 +40,6 @@ These are git-ignored and exist only on the original author's machine. **Ask for
 - [ ] GitHub repository and wiki access
 - [ ] Vercel project access; confirm Root Directory, production branch and `VITE_PLAUSIBLE_DOMAIN`
 - [ ] Plausible account access
-- [ ] Decision on the `pbibookmark.app` domain
+- [ ] Decide whether the app needs a custom domain
 - [ ] Copy of the sample report and planning documents
 - [ ] App runs locally, tests pass, a real report parses

@@ -19,15 +19,15 @@ Open http://localhost:5173. The quickest smoke test is http://localhost:5173/dem
 
 ## Commands (all from `app/`)
 
-| Command | What it does | State at `bb697de` |
+| Command | What it does | State on 14 December 2026 |
 |---|---|---|
 | `npm run dev` | Vite dev server on port 5173 | works |
 | `npm run build` | `tsc -b && vite build` into `app/dist/` | type check and Vite build pass; Vite warns the JS chunk is over 500 kB (about 611 kB, 187 kB gzipped) |
 | `npm run preview` | Serves the production build locally | |
 | `npm test` | Vitest in watch mode | |
-| `npm test -- --run` | Single run | 712 pass |
+| `npm test -- --run` | Single run | 721 pass |
 | `npm run test:coverage` | Single run with V8 coverage | 90% statements, 84% branches |
-| `npm run lint` | ESLint 9 flat config | **fails**, see [Known Issues](Known-Issues-and-Roadmap) |
+| `npm run lint` | ESLint 9 flat config | passes |
 
 The README suggests `npm test -- --pool=vmForks --run`. The default pool also passes.
 
@@ -43,8 +43,8 @@ It is read at build time, so changing it needs a rebuild.
 
 ## Loading a report
 
-1. Click the upload zone (**do not drag and drop**, it is broken).
-2. Pick the `MyReport.Report` folder, or the PBIP project folder that contains it. Pick a project with a single report: files are matched by path suffix, so two reports in one folder would be mixed together.
+1. Drag the folder onto the upload zone, or click the zone to use the folder picker.
+2. Choose the `MyReport.Report` folder, or the PBIP project folder that contains it. Use a project with a single report: files are matched by path suffix, so two reports in one folder would be mixed together.
 3. The browser may ask you to confirm uploading a folder. Nothing leaves your machine.
 
 You land on `/audit`. A refresh restores the report from `sessionStorage`; closing the tab discards it.
@@ -57,7 +57,7 @@ The original author tests against `sales_report_for_bookmarks.Report/` at the re
 
 | Symptom | Likely cause |
 |---|---|
-| "definition/version.json not found" | You dragged the folder (broken), or picked the wrong folder |
+| "definition/version.json not found" | Wrong folder |
 | "Unsupported Schema Version" | `definition/version.json` is not version `2.0.0` |
 | "Some bookmarks could not be fully parsed" | A bookmark file is missing, malformed or duplicated. The app does not say which one; inspect `parseWarnings` in the `pbi-bookmark-audit` session storage entry |
 | Old or odd data after pulling changes | Clear `sessionStorage`; the cache is not versioned |

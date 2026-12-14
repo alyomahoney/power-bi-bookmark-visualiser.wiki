@@ -9,9 +9,9 @@ Static hosting on Vercel: https://power-bi-bookmark-visualiser.vercel.app
 - Deployment settings (branch, environment variables, domains) live in the Vercel dashboard, not in the repo. Ask the owner for access, and confirm which branch deploys before pushing.
 - There is no CI pipeline; nothing runs tests before a deploy unless Vercel is configured to.
 
-### Domain mismatch
+### Public URL
 
-`index.html` (Open Graph URL and image), `public/sitemap.xml` and `public/robots.txt` refer to `pbibookmark.app`. That domain did not resolve when this was written. Register it or change the URLs to the live one.
+The Open Graph tags in `index.html`, `public/sitemap.xml` and `public/robots.txt` all use `https://power-bi-bookmark-visualiser.vercel.app`. They previously pointed at `pbibookmark.app`, which did not resolve. If a custom domain is registered later, update those three files.
 
 ## Content Security Policy
 

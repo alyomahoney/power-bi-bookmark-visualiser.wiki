@@ -6,7 +6,9 @@ Source: [`app/src/features/wireframe/`](https://github.com/alyomahoney/power-bi-
 |---|---|
 | `WireframeCanvas.tsx` | picks the page, sizes the box, works out each visual's state |
 | `VisualCard.tsx` | draws one visual: background, ring, glow, icon, label |
-| `visualTypes.tsx` | registry of category, display name, icon; `computeIconLayout` |
+| `VisualIcon.tsx` | picks the glyph for a type, or the placeholder question mark |
+| `getHiddenByBookmark.ts` | which visuals a bookmark would actually hide |
+| `visualTypes.ts` | registry of category, display name, glyph name; `computeIconLayout` |
 | `wireframeLayout.ts` | coordinate scaling |
 | `PageTabStrip.tsx` | page tabs |
 | `shared/components/icons/PowerBiIcon.tsx` | SVG glyphs |
@@ -22,11 +24,17 @@ Two earlier bugs came from getting this wrong: visuals mispositioned on non-squa
 ## Visual state
 
 ```
-isHidden        = id in bookmark.hiddenVisualIds            → opacity 0.12
+isHidden        = id in getHiddenByBookmark(bookmark)       → opacity 0.12
 isAffected      = !isHidden && id in affectedVisualIds
 ring            = isAffected && type has 'display'          → indigo stroke, 0.3
 glow            = isAffected && type has 'data'             → pulsing fill (static if reduced motion)
 ```
+
+`getHiddenByBookmark` exists because `hiddenVisualIds` records what was hidden when the bookmark was **saved**, whether or not the bookmark applies it:
+
+- no Display axis → nothing is faded
+- "All visuals" → every recorded hidden visual is faded
+- "Selected visuals" → only recorded hidden visuals that are also targets
 
 Hidden wins over affected. `data-canvas-state` on the SVG is `empty`, `bookmark-selected` or `animating`; pointer events are off while animating. Card entrance is staggered by 20 ms, capped at 100 ms.
 
@@ -36,13 +44,13 @@ Hidden wins over affected. `data-canvas-state` on the SVG is `empty`, `bookmark-
 
 ## Visual type registry
 
-47 built-in types are registered in three parallel maps in `visualTypes.tsx`:
+47 built-in types are registered in three parallel maps in `visualTypes.ts`:
 
 | Map | Maps type to |
 |---|---|
 | `VISUAL_TYPE_CATEGORY` | colour category |
 | `VISUAL_DISPLAY_NAME` | label |
-| `POWER_BI_ICON_NAME` | glyph in `PowerBiIcon` |
+| `POWER_BI_ICON_NAME` | glyph in `PowerBiIcon` (read via `getVisualIconName`) |
 
 Categories: `charts`, `pie`, `cards`, `tables`, `slicers`, `placeholder`. Power Apps and Power Automate are matched by prefix. Anything else shows as **Unknown Visual** in the placeholder style. A test requires that no registered type uses the `placeholder` category.
 

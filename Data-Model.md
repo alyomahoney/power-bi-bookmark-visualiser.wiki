@@ -25,7 +25,7 @@ interface Bookmark {
   name: string
   type: BookmarkType
   affectedVisualIds: string[]   // only for "Selected visuals" scope
-  hiddenVisualIds: string[]     // hidden in the captured state
+  hiddenVisualIds: string[]     // hidden in the captured state, applied or not
   suppressDisplay: boolean
   applyOnlyToTargetVisuals: boolean
   filterState: unknown          // actually the whole explorationState

@@ -2,7 +2,7 @@
 
 ## Add a visual type
 
-1. In `features/wireframe/visualTypes.tsx` add the type string to `VISUAL_TYPE_CATEGORY` (not `placeholder`), `VISUAL_DISPLAY_NAME` and `POWER_BI_ICON_NAME`.
+1. In `features/wireframe/visualTypes.ts` add the type string to `VISUAL_TYPE_CATEGORY` (not `placeholder`), `VISUAL_DISPLAY_NAME` and `POWER_BI_ICON_NAME`.
 2. If no glyph fits, add one to `shared/components/icons/PowerBiIcon.tsx` (both the `PowerBiIconName` union and `ICONS`).
 3. Update the expectations in `visualTypes.test.ts`.
 
@@ -30,7 +30,7 @@ grep -rhoE '"visualType": *"[^"]+"' definition/pages | sort | uniq -c
 
 1. State and action in `filterStore.ts` (include it in `clearFilters`), hooks in `hooks.ts`.
 2. A presentational component in `features/audit/`.
-3. Wire it in **both** `AuditPage.tsx` and `DemoPage.tsx`: toolbar, `filteredBookmarks`, "Clear filters" condition, empty-state condition, and a roving-index reset effect.
+3. Wire it in **both** `AuditPage.tsx` and `DemoPage.tsx`: toolbar, `filteredBookmarks`, "Clear filters" condition and empty-state condition. Also add the new value to `useRovingIndex` so the list focus resets.
 
 ## Change anything in the audit layout
 
@@ -56,4 +56,6 @@ The CSP in `app/vercel.json` blocks everything except the app itself and Plausib
 
 ## Before opening a pull request
 
-See `CONTRIBUTING.md`: lint, build and tests. Lint fails on `main` today, so compare your problem count with the baseline rather than expecting zero.
+See `CONTRIBUTING.md`: lint, build and tests must all pass.
+
+ESLint ignores `dist` and `coverage`, and switches off `react-refresh/only-export-components` for the shadcn files in `components/ui/`, which export variant helpers next to their components.

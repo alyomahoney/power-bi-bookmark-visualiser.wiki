@@ -23,16 +23,21 @@ AuditPage  (DemoPage is a near copy)
 |---|---|
 | `UploadPage` | chooses between upload zone, progress, and error states; owns the size dialog |
 | `UploadZone` | click, keyboard and drag-and-drop. `webkitdirectory` is set via a callback ref because React's types lack it |
+| `readDroppedFolder` | reads a dropped folder. See below |
 | `ParseProgressState` | four-step progress with `aria-live` |
 | `FileSizeWarning` | modal that must be answered |
 | `SchemaErrorMessage`, `MalformedFileError` | focus themselves and use `role="alert"` |
 | `ZeroTrustBadge`, `TelemetryDisclosure` | privacy copy; their links stop click propagation so they do not open the picker |
 
+### Dropped folders
+
+A dropped folder is **not** expanded by the browser: `dataTransfer.files` holds one placeholder for the folder itself. `readDroppedFolder` walks the `FileSystemEntry` tree instead, calling `readEntries` until it returns an empty batch (Chromium returns at most 100 at a time), and sets `webkitRelativePath` on each file so that the rest of the app cannot tell a drop from a picker selection. Verified in Chrome; not yet tried in Firefox or Safari.
+
 ## Audit feature
 
 - Filter components are **presentational**: they take values and callbacks. `AuditPage` does the store wiring.
 - Filtering is derived with `useMemo`, in order: search, type (OR across axes), visual (OR across visuals, current page only).
-- The list uses **roving tabindex**. The index is held in both state and a ref so key handlers never read a stale value, and it resets whenever the filters change.
+- The list uses **roving tabindex** (`useRovingIndex`). The index is held in both state and a ref so key handlers never read a stale value, and it resets whenever the report or a filter changes.
 - Visual filter labels get `#1`, `#2` suffixes when types repeat.
 - The page is bounded with `h-dvh flex flex-col` so that the list scrolls, not the whole page. Keep that wrapper.
 

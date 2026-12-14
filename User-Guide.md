@@ -49,14 +49,14 @@ Upload a folder, or choose **Try the demo** for a built-in sample (6 bookmarks, 
 
 | What you see | Meaning |
 |---|---|
-| Faded visual | Hidden in the state the bookmark captured |
+| Faded visual | The bookmark would hide it |
 | Indigo outline | Targeted by a "Selected visuals" bookmark that applies Display |
 | Pulsing glow | Targeted by a "Selected visuals" bookmark that applies Data |
 | Canvas jumps to another page | The bookmark applies Current page |
 
 Click the bookmark again (or press Escape in the list) to deselect.
 
-Caveats worth knowing when reading the canvas are listed in [Known Issues](Known-Issues-and-Roadmap): in particular, "All visuals" bookmarks get no outline or glow, and fading is applied even for bookmarks that do not apply Display.
+One caveat when reading the canvas: "All visuals" bookmarks get no outline or glow. See [Known Issues](Known-Issues-and-Roadmap).
 
 ## Keyboard
 

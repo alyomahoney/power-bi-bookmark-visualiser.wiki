@@ -7,7 +7,7 @@ npm test -- --run     # once
 npm run test:coverage
 ```
 
-At `bb697de`: 40 files, 712 tests passing, no type errors. Coverage: statements 90%, branches 84% (thresholds 80% and 75%).
+On 14 December 2026: 42 files, 721 tests passing, no type errors. Coverage: statements 90%, branches 84% (thresholds 80% and 75%).
 
 ## Setup (`vitest.config.ts`)
 
@@ -22,18 +22,19 @@ Error output about "JavaScript file loading is disabled" (Plausible script, exte
 
 - `__fixtures__/builders/bookmarkBuilder.ts`: `buildBookmark().withType('display').build()`
 - `__fixtures__/builders/reportBuilder.ts`: `makeReport({ ... })`
+- `__fixtures__/builders/fileSystemEntryBuilder.ts`: `fakeDirectory` / `fakeFile`, stand-ins for dropped folders
 - The `__fixtures__/*.pbip` files are leftovers: nothing references them.
 
 ## Limits of the suite
 
-- The Motion mock drops `initial`, `animate` and `transition`, so opacity, glow animation and the `animating` state cannot be asserted. Assert on attributes such as `stroke` or `data-glow`.
-- Drag-and-drop tests mock `dataTransfer`, which is why they pass while the real feature fails.
+- The Motion mock drops `initial`, `animate` and `transition`, so opacity, glow animation and the `animating` state cannot be asserted. Assert on attributes such as `stroke` or `data-glow`, or test the logic on its own (as `getHiddenByBookmark.test.ts` does).
+- Drag-and-drop tests use fake file system entries. An earlier, simpler mock let a completely broken drop pass, so check real dragging by hand.
 - Parser tests use hand-built input, not a real report folder.
 - There are **no end-to-end tests** and no CI.
 
 ## Manual check before a release
 
-1. Upload a real report with the folder picker; check the counts.
+1. Upload a real report twice, by dragging and by the folder picker; check the counts match.
 2. Visit every page tab; look for "Unknown Visual" and misplaced cards.
 3. Select a display, a data, a page and a `NONE` bookmark.
 4. Refresh on `/audit`; then "Upload New File".

@@ -1,14 +1,15 @@
 # Known Issues and Roadmap
 
-Status at commit `bb697de`. "Confirmed" means it was reproduced or checked directly; "From code" means it follows from reading the source and has not been reproduced in the UI.
+Status on 14 December 2026. "From code" means it follows from reading the source and has not been reproduced in the UI.
 
-## Fix first
+## Recently fixed (14 December 2026)
 
-| Issue | Evidence | Where and suggested fix |
-|---|---|---|
-| **Drag-and-drop of a folder fails** with "definition/version.json not found" | Confirmed in headless Chrome with an emulated folder drop; the folder picker works with the same folder | `UploadZone.tsx` passes `dataTransfer.files`, which holds the folder itself, not its contents. Walk the `FileSystemEntry` tree (`webkitGetAsEntry`, `createReader().readEntries` in a loop) and supply relative paths, since dropped files have no `webkitRelativePath` |
-| **Canvas fades visuals that the bookmark would not hide** | From code; the sample report has 2 bookmarks that suppress Display yet record hidden visuals, and 11 "Selected visuals" bookmarks recording hidden visuals outside their targets | `WireframeCanvas.tsx` uses `hiddenVisualIds` regardless of `options`. Apply fading only if the type has `display`, and for selected scope only to targets |
-| **Lint fails** (24 errors, 3 warnings on a clean clone) | Confirmed | Mostly `react-refresh/only-export-components` and `react-hooks/set-state-in-effect`; also unused variables in the Motion mock. A local `coverage/` folder adds warnings because ESLint only ignores `dist` |
+| Was | Fix |
+|---|---|
+| Dragging a report folder failed with "definition/version.json not found" | `readDroppedFolder` reads the folder contents |
+| The canvas faded visuals a bookmark would not hide | `getHiddenByBookmark` applies the bookmark's options |
+| `npm run lint` failed | Fixed; lint is clean |
+| Social preview, sitemap and robots pointed at a domain that did not resolve | They now use the Vercel URL |
 
 ## Behaviour gaps
 
@@ -27,12 +28,13 @@ Status at commit `bb697de`. "Confirmed" means it was reproduced or checked direc
 
 ## Limits and housekeeping
 
+- Drag-and-drop has only been verified in Chrome
+
 - Only schema `2.0.0`; no ZIP or `.pbix` (`zipExtractor.ts` is a stub)
 - The large-file warning looks only at the **first** file of the folder, so it rarely means anything
 - `sessionCache.write` fails silently on quota errors, and the cache has no version
 - `FILE_TOO_LARGE` is declared but unused
 - `SCHEMA_SUPPORT_URL` is a placeholder pointing at the issues list (see its TODO)
-- `pbibookmark.app` URLs do not resolve (see [Deployment](Deployment-Security-and-Privacy))
 - The committed `package-lock.json` still lists Geist font packages that `package.json` no longer declares; `npm install` rewrites it
 - One JS chunk over 500 kB; the demo data is bundled into it
 - `AuditPage` and `DemoPage` are largely duplicated
